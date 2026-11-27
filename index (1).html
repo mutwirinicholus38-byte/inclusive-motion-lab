@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclusive Motion Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#123b55;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;font-size:13px}
+nav{display:flex;flex-wrap:wrap;background:#fff;padding:8px;gap:6px;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #ddd}
+nav button{border:0;background:#e4edf3;padding:11px 13px;border-radius:7px;font-weight:bold;color:#123b55}
+nav button.active{background:#123b55;color:white}
+main{padding:15px;max-width:850px;margin:auto}
+section{display:none;background:white;padding:17px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+section.active{display:block}
+h2{color:#123b55;margin-top:0}
+h3{color:#24536c}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #bbc8d1;border-radius:7px;font-size:15px;background:white}
+label{font-weight:bold;font-size:14px}
+.action{background:#087c65;color:white;border:0;padding:12px 16px;border-radius:7px;font-weight:bold;margin:4px 0;cursor:pointer}
+.secondary{background:#e5edf2;color:#123b55}
+.danger{background:#a52d2d;color:white}
+.card{background:#edf5f8;padding:14px;border-radius:9px;margin:9px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#e5f2f1;padding:15px;border-radius:9px}
+.stat strong{font-size:25px;display:block;color:#087c65}
+.small{font-size:12px;color:#526477}
+.record{border-bottom:1px solid #ddd;padding:12px 0}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Inclusive Motion Lab</h1>
+<p>Inclusive Physical Education Assessment and Progress Monitoring</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('teacher',this)">Teacher</button>
+<button onclick="showPage('learners',this)">Learners</button>
+<button onclick="showPage('activities',this)">PE Activities</button>
+<button onclick="showPage('assessment',this)">Assessment</button>
+<button onclick="showPage('progress',this)">Progress</button>
+<button onclick="showPage('reports',this)">Reports</button>
+<button onclick="showPage('backup',this)">Backup</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<h2>Dashboard</h2>
+<p>Welcome to Inclusive Motion Lab.</p>
+<div class="stats">
+<div class="stat"><strong id="learnerCount">0</strong>Learners</div>
+<div class="stat"><strong id="assessmentCount">0</strong>Assessments</div>
+</div>
+<div class="card">
+<h3>Project purpose</h3>
+<p>To help Physical Education teachers adapt activities for learners with different abilities and monitor their participation and progress using an affordable smartphone tool.</p>
+</div>
+<h3>Getting started</h3>
+<p>1. Enter teacher details.</p>
+<p>2. Register learners using fictional information for testing.</p>
+<p>3. Select a PE activity.</p>
+<p>4. Record an assessment and view progress.</p>
+</section>
+
+<section id="teacher">
+<h2>Teacher Profile</h2>
+<label>Teacher's name</label>
+<input id="teacherName" placeholder="Enter teacher's name">
+<label>School name</label>
+<input id="schoolName" placeholder="Enter school name">
+<label>County</label>
+<input id="county" placeholder="Enter county">
+<button class="action" onclick="saveTeacher()">Save Teacher Profile</button>
+<p id="teacherMessage"></p>
+</section>
+
+<section id="learners">
+<h2>Learner Registration</h2>
+<label>Learner code</label>
+<input id="learnerCode" placeholder="Example: L001">
+<label>Learner name or pseudonym</label>
+<input id="learnerName" placeholder="Use a code or pseudonym for testing">
+<label>Age</label>
+<input id="learnerAge" type="number" min="3" max="25" placeholder="Age">
+<label>Grade or class</label>
+<input id="learnerGrade" placeholder="Enter grade">
+<label>Support needs</label>
+<select id="learnerNeeds">
+<option value="General support">General support</option>
+<option value="Mobility support">Mobility support</option>
+<option value="Visual support">Visual support</option>
+<option value="Hearing support">Hearing support</option>
+<option value="Coordination support">Coordination support</option>
+<option value="Other support">Other support</option>
+</select>
+<label>Preferred adaptation</label>
+<textarea id="learnerPreference" placeholder="Describe helpful adaptations"></textarea>
+<button class="action" onclick="addLearner()">Register Learner</button>
+<div id="learnerMessage"></div>
+<h3>Registered Learners</h3>
+<div id="learnerList"></div>
+</section>
+
+<section id="activities">
+<h2>PE Activities and Adaptations</h2>
+<label>Select an activity</label>
+<select id="activitySelect" onchange="showAdaptation()">
+<option value="Running">Running</option>
+<option value="Jumping">Jumping</option>
+<option value="Throwing">Throwing</option>
+<option value="Catching">Catching</option>
+<option value="Balancing">Balancing</option>
+<option value="Dancing">Dancing</option>
+<option value="Walking">Walking</option>
+</select>
+<label>Select support need</label>
+<select id="supportSelect" onchange="showAdaptation()">
+<option>General support</option>
+<option>Mobility support</option>
+<option>Visual support</option>
+<option>Hearing support</option>
+<option>Coordination support</option>
+</select>
+<div class="card">
+<h3>Suggested adaptation</h3>
+<p id="adaptationText">Use a suitable activity space and adjust the pace according to learner ability.</p>
+</div>
+<p class="small">Suggestions are starting points. Teachers should consider each learner's preferences, safety and individual needs.</p>
+</section>
+
+<section id="assessment">
+<h2>PE Performance Assessment</h2>
+<label>Select learner</label>
+<select id="assessmentLearner"></select>
+<label>Activity</label>
+<select id="assessmentActivity">
+<option>Running</option><option>Jumping</option><option>Throwing</option><option>Catching</option><option>Balancing</option><option>Dancing</option><option>Walking</option>
+</select>
+<label>Participation (1-5)</label>
+<input id="participation" type="number" min="1" max="5" value="3">
+<label>Coordination (1-5)</label>
+<input id="coordination" type="number" min="1" max="5" value="3">
+<label>Balance (1-5)</label>
+<input id="balance" type="number" min="1" max="5" value="3">
+<label>Movement accuracy (1-5)</label>
+<input id="accuracy" type="number" min="1" max="5" value="3">
+<label>Independence (1-5)</label>
+<input id="independence" type="number" min="1" max="5" value="3">
+<label>Cooperation (1-5)</label>
+<input id="cooperation" type="number" min="1" max="5" value="3">
+<label>Adaptation used</label>
+<textarea id="adaptationUsed" placeholder="What adjustment was provided?"></textarea>
+<label>Teacher's observation</label>
+<textarea id="observation" placeholder="Describe what happened during the activity"></textarea>
+<button class="action" onclick="saveAssessment()">Save Assessment</button>
+<p id="assessmentMessage"></p>
+</section>
+
+<section id="progress">
+<h2>Learner Progress</h2>
+<label>Select learner</label>
+<select id="progressLearner" onchange="showProgress()"></select>
+<div id="progressResult"><p>Register a learner and record assessments to see progress.</p></div>
+</section>
+
+<section id="reports">
+<h2>Reports</h2>
+<label>Select learner</label>
+<select id="reportLearner" onchange="showReport()"></select>
+<div id="reportResult"></div>
+<button class="action" onclick="window.print()">Print Report</button>
+</section>
+
+<section id="backup">
+<h2>Data Backup and Restore</h2>
+<p>Save a copy of your project data or restore a previous backup.</p>
+<button class="action" onclick="exportData()">Download Backup</button>
+<label>Restore backup file</label>
+<input type="file" id="backupFile" accept=".json">
+<button class="action secondary" onclick="importData()">Restore Data</button>
+<p id="backupMessage"></p>
+<div class="card">
+<strong>Privacy reminder</strong>
+<p>Use fictional information during testing. Before real school use, obtain the necessary permissions and consent, and implement appropriate data protection and security measures. This prototype stores data in the browser on this device.</p>
+</div>
+</section>
+</main>
+<footer>Inclusive Motion Lab | Prototype Version 3.0</footer>
+
+<script>
+let learners = JSON.parse(localStorage.getItem("iml_learners") || "[]");
+let assessments = JSON.parse(localStorage.getItem("iml_assessments") || "[]");
+
+function saveData(){
+localStorage.setItem("iml_learners",JSON.stringify(learners));
+localStorage.setItem("iml_assessments",JSON.stringify(assessments));
+}
+
+function showPage(id,button){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+refresh();
+}
+
+function saveTeacher(){
+localStorage.setItem("iml_teacher",JSON.stringify({
+name:document.getElementById("teacherName").value,
+school:document.getElementById("schoolName").value,
+county:document.getElementById("county").value
+}));
+document.getElementById("teacherMessage").textContent="Teacher profile saved successfully.";
+}
+
+function loadTeacher(){
+let t=JSON.parse(localStorage.getItem("iml_teacher")||"{}");
+document.getElementById("teacherName").value=t.name||"";
+document.getElementById("schoolName").value=t.school||"";
+document.getElementById("county").value=t.county||"";
+}
+
+function addLearner(){
+let code=document.getElementById("learnerCode").value.trim();
+let name=document.getElementById("learnerName").value.trim();
+let age=document.getElementById("learnerAge").value;
+if(!code||!name||!age){alert("Please enter learner code, name and age.");return;}
+if(learners.some(l=>l.code===code)){alert("This learner code already exists.");return;}
+learners.push({
+code,name,age,
+grade:document.getElementById("learnerGrade").value,
+needs:document.getElementById("learnerNeeds").value,
+preference:document.getElementById("learnerPreference").value
+});
+saveData();
+document.getElementById("learnerMessage").textContent="Learner registered successfully.";
+["learnerCode","learnerName","learnerAge","learnerGrade","learnerPreference"].forEach(id=>document.getElementById(id).value="");
+refresh();
+}
+
+function deleteLearner(code){
+if(!confirm("Delete this learner and their assessment records?"))return;
+learners=learners.filter(l=>l.code!==code);
+assessments=assessments.filter(a=>a.code!==code);
+saveData();refresh();
+}
+
+function showAdaptation(){
+let activity=document.getElementById("activitySelect").value;
+let need=document.getElementById("supportSelect").value;
+let suggestions={
+"Mobility support":"Offer a suitable movement alternative, accessible space, rest periods and adapted equipment.",
+"Visual support":"Use clear verbal directions, tactile markers where appropriate and a consistent safe activity area.",
+"Hearing support":"Use visual demonstrations, gestures and written or picture instructions.",
+"Coordination support":"Break the movement into smaller steps, practise slowly and use larger or lighter equipment.",
+"General support":"Demonstrate the activity, adjust its difficulty and encourage participation."
+};
+document.getElementById("adaptationText").textContent=activity+": "+suggestions[need];
+}
+
+function saveAssessment(){
+let code=document.getElementById("assessmentLearner").value;
+if(!code){alert("Register a learner first.");return;}
+let fields=["participation","coordination","balance","accuracy","independence","cooperation"];
+let scores={};
+for(let id of fields){
+let v=Number(document.getElementById(id).value);
+if(!Number.isInteger(v)||v<1||v>5){alert("All scores must be whole numbers from 1 to 5.");return;}
+scores[id]=v;
+}
+assessments.push({
+code,
+activity:document.getElementById("assessmentActivity").value,
+scores,
+adaptation:document.getElementById("adaptationUsed").value,
+observation:document.getElementById("observation").value,
+date:new Date().toLocaleDateString()
+});
+saveData();
+document.getElementById("assessmentMessage").textContent="Assessment saved successfully.";
+document.getElementById("adaptationUsed").value="";
+document.getElementById("observation").value="";
+refresh();
+}
+
+function average(a){
+let values=Object.values(a.scores);
+return values.reduce((x,y)=>x+y,0)/values.length;
+}
+
+function showProgress(){
+let code=document.getElementById("progressLearner").value;
+let records=assessments.filter(a=>a.code===code);
+let out=document.getElementById("progressResult");
+if(records.length===0){out.innerHTML="<p>No assessments recorded yet.</p>";return;}
+let first=average(records[0]),last=average(records[records.length-1]);
+out.innerHTML="<div class='card'><h3>Progress summary</h3><p>Assessments: "+records.length+"</p><p>First average: "+first.toFixed(2)+" / 5</p><p>Latest average: "+last.toFixed(2)+" / 5</p><p>Change: "+(last-first>=0?"+":"")+(last-first).toFixed(2)+" points</p></div>";
+records.forEach(a=>{out.innerHTML+="<div class='record'>"+a.date+" — "+a.activity+" — Average "+average(a).toFixed(2)+" / 5</div>";});
+}
+
+function showReport(){
+let code=document.getElementById("reportLearner").value;
+let learner=learners.find(l=>l.code===code);
+let records=assessments.filter(a=>a.code===code);
+let out=document.getElementById("reportResult");
+if(!learner){out.innerHTML="";return;}
+out.innerHTML="<div class='card'><h3>Learner Report</h3><p>Code: "+learner.code+"</p><p>Name: "+learner.name+"</p><p>Age: "+learner.age+"</p><p>Grade: "+learner.grade+"</p><p>Support needs: "+learner.needs+"</p><p>Number of assessments: "+records.length+"</p></div>";
+records.forEach(a=>{
+out.innerHTML+="<div class='record'><strong>"+a.activity+" — "+a.date+"</strong><p>Average: "+average(a).toFixed(2)+" / 5</p><p>Adaptation: "+a.adaptation+"</p><p>Observation: "+a.observation+"</p></div>";
+});
+}
+
+function refresh(){
+document.getElementById("learnerCount").textContent=learners.length;
+document.getElementById("assessmentCount").textContent=assessments.length;
+document.getElementById("learnerList").innerHTML=learners.map(l=>"<div class='record'><strong>"+l.name+"</strong> ("+l.code+")<p>Age: "+l.age+" | "+l.grade+" | "+l.needs+"</p><button class='action danger' onclick='deleteLearner("+JSON.stringify(l.code)+")'>Delete</button></div>").join("")||"<p>No learners registered yet.</p>";
+let options=learners.map(l=>"<option value='"+l.code.replace(/'/g,"&#39;")+"'>"+l.name+" ("+l.code+")</option>").join("");
+["assessmentLearner","progressLearner","reportLearner"].forEach(id=>{
+let select=document.getElementById(id);
+let previous=select.value;
+select.innerHTML=options||"<option value=''>Register a learner first</option>";
+if(learners.some(l=>l.code===previous))select.value=previous;
+});
+showProgress();
+showReport();
+}
+
+function exportData(){
+let data={learners,assessments,teacher:localStorage.getItem("iml_teacher")};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download="inclusive-motion-lab-backup.json";a.click();
+URL.revokeObjectURL(url);
+document.getElementById("backupMessage").textContent="Backup download requested.";
+}
+
+function importData(){
+let file=document.getElementById("backupFile").files[0];
+if(!file){alert("Choose a backup file first.");return;}
+let reader=new FileReader();
+reader.onload=function(e){
+try{
+let data=JSON.parse(e.target.result);
+if(!Array.isArray(data.learners)||!Array.isArray(data.assessments))throw new Error();
+learners=data.learners;assessments=data.assessments;
+saveData();
+if(data.teacher)localStorage.setItem("iml_teacher",data.teacher);
+refresh();loadTeacher();
+document.getElementById("backupMessage").textContent="Backup restored successfully.";
+}catch(err){alert("This file is not a valid Inclusive Motion Lab backup.");}
+};
+reader.readAsText(file);
+}
+
+loadTeacher();
+refresh();
+showAdaptation();
+</script>
+</body>
+</html>
+```
